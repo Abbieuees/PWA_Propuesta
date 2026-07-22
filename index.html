@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>Presupuesto de Obra</title>
+<meta name="description" content="Calculadora de presupuestos de construcción, cifrada y 100% local." />
+<meta name="theme-color" content="#1E3A5F" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Presupuesto" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="manifest" href="manifest.json" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Pantalla de bloqueo -->
+<div id="lock-screen" class="screen">
+  <div class="lock-card">
+    <div class="lock-icon">🔒</div>
+    <h1 id="lock-title" class="font-display">Presupuesto de Obra</h1>
+    <p id="lock-subtitle" class="muted">Ingresa tu PIN para desbloquear</p>
+    <input id="pin-input" class="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••" />
+    <div id="pin-confirm-wrap" class="hidden">
+      <input id="pin-confirm-input" class="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Confirma tu PIN" />
+    </div>
+    <p id="lock-error" class="error hidden"></p>
+    <button id="unlock-btn" class="btn-primary">Continuar</button>
+    <p class="fineprint">Tus datos se cifran en este dispositivo con AES-256. Si olvidas tu PIN, nadie —ni nosotros— puede recuperarlo. Usa "Exportar respaldo" seguido para no perder tu trabajo.</p>
+  </div>
+</div>
+
+<!-- App principal -->
+<div id="app-screen" class="screen hidden">
+  <header class="grid-paper">
+    <div class="header-inner">
+      <div class="eyebrow"><span class="dot"></span> PRESUPUESTO DE CONSTRUCCIÓN — CIFRADO LOCAL</div>
+      <div class="title-block">
+        <div class="tb-grid">
+          <div class="tb-field">
+            <label>Proyecto</label>
+            <input id="f-proyecto" type="text" />
+          </div>
+          <div class="tb-field">
+            <label>Área (m²)</label>
+            <input id="f-area" type="number" inputmode="decimal" />
+          </div>
+          <div class="tb-field">
+            <label>Imprevistos</label>
+            <div class="inline-input"><input id="f-contingencia" type="number" inputmode="decimal" /><span>%</span></div>
+          </div>
+          <div class="tb-field">
+            <label>Moneda</label>
+            <select id="f-currency"></select>
+          </div>
+        </div>
+        <div class="tb-totals">
+          <div class="tb-total-cell">
+            <div class="tb-total-label">Costo por m²</div>
+            <div id="out-costo-m2" class="tb-total-value">$0</div>
+          </div>
+          <div class="tb-total-cell tb-total-cell--accent">
+            <div class="tb-total-label">Presupuesto total</div>
+            <div id="out-total" class="tb-total-value">$0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-inner">
+    <div class="toolbar">
+      <div class="view-toggle">
+        <button data-view="resumen" class="view-btn active">Resumen</button>
+        <button data-view="detalle" class="view-btn">Detalle</button>
+      </div>
+      <div class="toolbar-actions">
+        <button id="btn-export" class="icon-btn" title="Exportar respaldo cifrado">⬇ Respaldo</button>
+        <button id="btn-import" class="icon-btn" title="Importar respaldo">⬆ Restaurar</button>
+        <button id="btn-lock" class="icon-btn" title="Bloquear ahora">🔒</button>
+      </div>
+    </div>
+    <input id="import-file-input" type="file" accept=".json" class="hidden" />
+
+    <section id="view-resumen" class="view">
+      <div id="ledger" class="ledger card"></div>
+      <div id="chart-card" class="card chart-card">
+        <div class="card-label">Distribución del costo por partida</div>
+        <div id="chart" class="chart"></div>
+      </div>
+    </section>
+
+    <section id="view-detalle" class="view hidden">
+      <div id="categories"></div>
+      <button id="btn-add-category" class="add-category-btn">+ Agregar partida</button>
+    </section>
+  </main>
+
+  <footer class="footer">Cifrado en este dispositivo · sin conexión a servidores</footer>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
